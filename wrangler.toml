@@ -1,0 +1,11 @@
+# Cloudflare Pages + D1 参考配置
+# 数据库创建后，把 database_id 改成你自己的
+# Pages 后台也可以手动绑定，变量名必须是 DB
+
+name = "999rod-hotel-app"
+compatibility_date = "2026-05-06"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "999rod_hotel_db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>999.Rod Hotel Villa OS v14</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a1020">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <main id="loginPage" class="login-shell">
+    <section class="login-card glass">
+      <div class="brand-mark sport">999</div>
+      <h1 data-i18n="loginTitle">999.Rod Hotel Villa OS</h1>
+      <p class="muted" data-i18n="loginSub">酒店 / 别墅订单系统 · 云端同步 · 三语管理</p>
+      <form id="loginForm" class="login-form">
+        <label><span data-i18n="account">账号</span>
+          <input id="username" autocomplete="username" placeholder="owner01 / staff01" required>
+        </label>
+        <label><span data-i18n="password">密码</span>
+          <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+        </label>
+        <button type="submit" class="btn primary" data-i18n="enterSystem">进入系统</button>
+        <p id="loginError" class="error"></p>
+      </form>
+      <div class="login-hint">
+        <span data-i18n="ownerHint">管理员：owner01 / owner02</span>
+        <span data-i18n="staffHint">员工：staff01 - staff04</span>
+      </div>
+      <div class="lang-switch login-lang">
+        <button type="button" class="lang-btn active" data-lang="zh">中</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="th">ไทย</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="appPage" class="app-shell hidden">
+    <header class="top-dock glass">
+      <div class="dock-brand">
+        <div class="brand-mini sport">999</div>
+        <div>
+          <strong>Hotel Villa OS</strong>
+          <small id="userBadge">Cloud Console</small>
+        </div>
+      </div>
+
+      <nav class="dock-nav">
+        <button class="nav-btn active" data-page="home" data-i18n="navHome">首页</button>
+        <button class="nav-btn" data-page="orders" data-i18n="navOrders">订单登记</button>
+        <button class="nav-btn" data-page="records" data-i18n="navRecords">订单中心</button>
+      </nav>
+
+      <div class="dock-side">
+        <div class="dock-tools">
+          <div id="syncBadge" class="sync-badge">Cloud Sync Checking</div>
+          <div class="lang-switch">
+            <button type="button" class="lang-btn active" data-lang="zh">中</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="th">ไทย</button>
+          </div>
+          <button id="logoutBtn" class="btn ghost small-btn" data-i18n="logout">退出</button>
+        </div>
+        <button class="btn admin-entry owner-only" data-page="admin" data-i18n="navAdmin">系统后台</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <section id="home" class="page active">
+        <div class="hero-panel glass compact hero-home">
+          <div>
+            <span class="eyebrow" data-i18n="pricingEyebrow">Revenue Pricing</span>
+            <h2 data-i18n="pricingTitle">收益定价建议系统</h2>
+            <p class="muted" data-i18n="pricingOnlySub">首页只显示收益建议系统，快速输入预期到手收益，立即生成 6 个平台建议售价。</p>
+          </div>
+        </div>
+
+        <section class="panel glass home-pricing-panel">
+          <div class="panel-head compact">
+            <div>
+              <h3 data-i18n="pricingTitle">收益定价建议系统</h3>
+              <p class="muted" data-i18n="pricingSub">输入预期到手收益，自动倒推各平台佣金后的建议售价。</p>
+            </div>
+            <span class="tag" data-i18n="pricingQuickTag">快速收益建议</span>
+          </div>
+          <form id="pricingForm" class="pricing-inline">
+            <label><span data-i18n="targetNet">预期到手收益 THB / 晚</span>
+              <input id="targetNet" type="number" min="0" step="1" value="1500">
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn primary" data-i18n="generatePricing">生成价格建议</button>
+              <button type="button" id="savePricingBtn" class="btn ghost" data-i18n="savePlan">保存本次方案</button>
+            </div>
+          </form>
+          <div id="pricingResult" class="pricing-grid six"></div>
+        </section>
+      </section>
+
+      <section id="orders" class="page">
+        <div class="hero-panel glass compact">
+          <div>
+            <span class="eyebrow" data-i18n="ordersEyebrow">Booking Entry</span>
+            <h2 data-i18n="orderFormTitle">订单登记</h2>
+            <p class="muted" data-i18n="orderEntrySub">订单登记单独成页。仅平台来源必填，其他内容可后补。</p>
+          </div>
+          <span class="tag" data-i18n="cloudSyncTag">Cloudflare D1 云端同步</span>
+        </div>
+
+        <section class="panel glass">
+          <form id="orderForm" class="form-grid order-grid">
+            <label><span data-i18n="projectName">项目名称</span>
+              <select id="projectName"></select>
+            </label>
+            <label><span data-i18n="unitType">房型 / 别墅类型</span>
+              <select id="roomType"></select>
+            </label>
+            <label><span data-i18n="platform">平台来源</span>
+              <select id="platform" required></select>
+            </label>
+
+            <label><span data-i18n="guestName">客户姓名</span>
+              <input id="guestName" placeholder="Guest name">
+            </label>
+            <label><span data-i18n="guestContact">联系电话 / Line / WhatsApp</span>
+              <input id="guestContact" placeholder="+66 / Line ID">
+            </label>
+            <label><span data-i18n="nightlyRate">每晚房价 THB</span>
+              <input id="nightlyRate" type="number" min="0" step="1" placeholder="1500">
+            </label>
+
+            <label><span data-i18n="depositPaid">押金 / 已支付 THB</span>
+              <input id="deposit" type="number" min="0" step="1" placeholder="1000">
+            </label>
+            <label><span data-i18n="paymentStatus">付款状态</span>
+              <select id="paymentStatus"></select>
+            </label>
+            <label><span data-i18n="ownerConfirm">是否与房主确认</span>
+              <select id="orderStatus"></select>
+            </label>
+
+            <div class="date-range-card full">
+              <div class="date-title">
+                <strong data-i18n="stayDate">入住 / 退房日期</strong>
+                <small data-i18n="stayDateSubSingle">在同一个日期面板里选择入住与退房</small>
+              </div>
+              <button type="button" id="openDateRangeBtn" class="range-trigger">
+                <span id="stayRangeDisplay" data-i18n="pickDateRange">选择入住与退房日期</span>
+              </button>
+              <div class="night-pill compact">
+                <span data-i18n="nights">晚数</span>
+                <strong id="nightCount">0</strong>
+              </div>
+              <input type="hidden" id="checkIn">
+              <input type="hidden" id="checkOut">
+            </div>
+
+            <label class="full"><span data-i18n="note">备注</span>
+              <textarea id="note" rows="3" placeholder="Notes"></textarea>
+            </label>
+
+            <div class="form-actions full">
+              <button type="submit" class="btn primary" data-i18n="saveSync">保存并同步</button>
+              <button type="button" id="resetFormBtn" class="btn ghost" data-i18n="clear">清空</button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section id="confirm" class="page">
+        <div class="hero-panel glass compact">
+          <div>
+            <span class="eyebrow" data-i18n="confirmEyebrow">Saved Successfully</span>
+            <h2 data-i18n="confirmTitle">订单保存成功</h2>
+            <p class="muted" data-i18n="confirmSub">订单已同步到云端。你可以返回订单登记继续录入，或查看订单中心。</p>
+          </div>
+          <div class="confirm-badge"><span data-i18n="cloudSaved">云端同步完成</span><strong>D1</strong></div>
+        </div>
+        <div class="panel glass">
+          <div id="confirmCard" class="confirm-card"></div>
+          <div class="form-actions top-space">
+            <button class="btn primary" id="goOrdersBtn" data-i18n="backOrders">返回订单登记</button>
+            <button class="btn ghost" id="goRecordsBtn" data-i18n="goRecords">查看订单中心</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="records" class="page">
+        <div class="hero-panel glass compact">
+          <div>
+            <span class="eyebrow" data-i18n="recordsEyebrow">Booking Center</span>
+            <h2 data-i18n="recordsTitle">订单中心</h2>
+            <p class="muted" data-i18n="recordsSub">检索项目、客户、平台、入住状态；管理员可编辑或删除订单。</p>
+          </div>
+          <button class="btn small" id="refreshBtn" data-i18n="refresh">刷新同步</button>
+        </div>
+        <div class="panel glass">
+          <div class="panel-head stacked">
+            <div>
+              <h3 data-i18n="recordsList">订单列表</h3>
+              <p class="muted" data-i18n="recordsListSub">不同设备登录同一网站后，数据保持一致。</p>
+            </div>
+            <div class="filters">
+              <input id="searchOrder" placeholder="Search">
+              <select id="filterStatus"></select>
+            </div>
+          </div>
+          <div id="ordersTable" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="admin" class="page owner-only">
+        <div class="hero-panel glass compact">
+          <div>
+            <span class="eyebrow" data-i18n="adminEyebrow">Admin Only</span>
+            <h2 data-i18n="adminTitle">系统后台</h2>
+            <p class="muted" data-i18n="adminSub">后台入口独立右移显示，仅 owner01 / owner02 可见。</p>
+          </div>
+        </div>
+        <div class="panel glass admin-panel-shift">
+          <div class="admin-grid">
+            <div class="admin-box">
+              <h4 data-i18n="accountPermission">账号权限</h4>
+              <div id="accountList"></div>
+            </div>
+            <div class="admin-box">
+              <h4 data-i18n="dataManage">数据管理</h4>
+              <p class="muted" data-i18n="dataManageSub">导出云端订单；清空当前数据库订单。</p>
+              <button id="exportBtn" class="btn" data-i18n="exportJson">导出 JSON</button>
+              <button id="clearDataBtn" class="btn danger" data-i18n="clearOrders">清空全部订单</button>
+            </div>
+            <div class="admin-box">
+              <h4>D1 Sync</h4>
+              <p class="muted" data-i18n="d1Sub">需要在 Cloudflare Pages 绑定 D1 数据库，变量名必须叫 DB。</p>
+              <code>wrangler d1 execute 999rod_hotel_db --file=./schema.sql</code>
+            </div>
+            <div class="admin-box">
+              <h4 data-i18n="platformRate">平台佣金体系</h4>
+              <ul class="rate-list" id="rateList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="editDialog" class="edit-dialog">
+    <form method="dialog" class="edit-shell glass">
+      <div class="edit-head">
+        <div>
+          <h3 data-i18n="editOrder">编辑订单</h3>
+          <p class="muted" data-i18n="editOrderSub">仅管理员可编辑订单，保存后自动同步 D1。</p>
+        </div>
+        <button type="button" class="btn ghost small-btn" id="closeEditBtn" data-i18n="close">关闭</button>
+      </div>
+      <div class="edit-grid">
+        <label><span data-i18n="projectName">项目名称</span><select id="editProjectName"></select></label>
+        <label><span data-i18n="unitType">房型 / 别墅类型</span><select id="editRoomType"></select></label>
+        <label><span data-i18n="platform">平台来源</span><select id="editPlatform"></select></label>
+        <label><span data-i18n="guestName">客户姓名</span><input id="editGuestName"></label>
+        <label><span data-i18n="guestContact">联系电话 / Line / WhatsApp</span><input id="editGuestContact"></label>
+        <label><span data-i18n="nightlyRate">每晚房价 THB</span><input id="editNightlyRate" type="number" min="0" step="1"></label>
+        <label><span data-i18n="depositPaid">押金 / 已支付 THB</span><input id="editDeposit" type="number" min="0" step="1"></label>
+        <label><span data-i18n="paymentStatus">付款状态</span><select id="editPaymentStatus"></select></label>
+        <label><span data-i18n="ownerConfirm">是否与房主确认</span><select id="editOrderStatus"></select></label>
+        <label><span data-i18n="checkIn">入住日期</span><input id="editCheckIn" type="date"></label>
+        <label><span data-i18n="checkOut">退房日期</span><input id="editCheckOut" type="date"></label>
+        <label class="full"><span data-i18n="note">备注</span><textarea id="editNote" rows="3"></textarea></label>
+      </div>
+      <div class="form-actions top-space">
+        <button type="button" id="saveEditBtn" class="btn primary" data-i18n="saveChanges">保存修改</button>
+        <button type="button" id="cancelEditBtn" class="btn ghost" data-i18n="cancel">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dateRangeDialog" class="range-dialog">
+    <div class="range-shell glass">
+      <div class="range-head">
+        <div>
+          <h3 data-i18n="pickDateRangeTitle">选择入住与退房日期</h3>
+          <p class="muted" id="rangePreview" data-i18n="pickDateRange">选择入住与退房日期</p>
+        </div>
+        <button class="btn ghost small-btn" type="button" id="closeRangeBtn" data-i18n="close">关闭</button>
+      </div>
+      <div class="range-toolbar">
+        <button class="btn ghost small-btn" type="button" id="prevMonthBtn">←</button>
+        <strong id="rangeMonthLabel"></strong>
+        <button class="btn ghost small-btn" type="button" id="nextMonthBtn">→</button>
+      </div>
+      <div id="calendarMonths" class="calendar-months"></div>
+      <div class="form-actions top-space">
+        <button class="btn ghost" type="button" id="clearRangeBtn" data-i18n="clearRange">清除日期</button>
+        <button class="btn primary" type="button" id="applyRangeBtn" data-i18n="applyDateRange">应用日期</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

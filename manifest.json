@@ -1,0 +1,9 @@
+{
+  "name": "999.Rod Hotel Villa OS v14",
+  "short_name": "999 Villa OS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#06111f",
+  "theme_color": "#091323",
+  "icons": []
+}
